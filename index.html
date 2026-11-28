@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#101216">
+<meta name="theme-color" content="#0b1020">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruno Barbosa — Senior Frontend Engineer</title>
 <meta name="description" content="Senior Frontend Engineer with 20+ years building enterprise applications and SaaS products. React, TypeScript, design systems, frontend architecture. Rochester, MN · U.S. Citizen.">
@@ -30,14 +30,16 @@
 <style>
   :root {
     color-scheme: dark;
-    --bg: #101216;
-    --surface: #171a20;
-    --ink: #eceae6;
-    --muted: #9aa0ab;
-    --line: #2a2e36;
-    --accent: #f59e4b;
-    --accent-soft: #2a1d10;
-    --chip: #20242b;
+    --bg: #0b1020;
+    --surface: #111a2e;
+    --ink: #e8edf7;
+    --muted: #94a3c0;
+    --line: #1f2a44;
+    --accent: #60a5fa;
+    --accent-2: #22d3ee;
+    --grad: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
+    --accent-soft: rgba(59,130,246,.12);
+    --chip: #18233d;
     --maxw: 1080px;
   }
   * { box-sizing: border-box; }
@@ -56,7 +58,8 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
   /* Header */
-  header.hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
+  header.hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(900px 420px at 85% -10%, rgba(59,130,246,.22), transparent 60%), radial-gradient(700px 360px at 10% 0%, rgba(34,211,238,.10), transparent 60%); }
   .eyebrow {
     font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace;
     letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
@@ -69,7 +72,7 @@
     margin: 0 0 10px;
   }
   .role { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin: 0 0 28px; }
-  .role strong { color: var(--ink); font-weight: 600; }
+  .role strong { font-weight: 600; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .summary { max-width: none; font-size: 18px; margin: 0 0 32px; text-wrap: pretty; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14.5px; margin-bottom: 32px; }
   .facts span { display: inline-flex; align-items: center; gap: 7px; }
@@ -82,7 +85,7 @@
     transition: transform .15s ease, border-color .15s ease;
   }
   .btn:hover { transform: translateY(-1px); border-color: var(--ink); }
-  .btn.primary { background: var(--accent); color: #14161b; border-color: var(--accent); }
+  .btn.primary { background: var(--grad); color: #06101f; border-color: transparent; box-shadow: 0 6px 24px -8px rgba(59,130,246,.6); }
   .btn.primary:hover { border-color: var(--ink); }
   .btn svg { width: 17px; height: 17px; }
 
@@ -90,7 +93,7 @@
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
   .stat { padding: 28px 24px 28px 0; }
   .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
-  .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 650; font-size: 38px; line-height: 1.1; color: var(--accent); }
+  .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 650; font-size: 38px; line-height: 1.1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
   .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 
   /* Sections */
@@ -105,18 +108,27 @@
   /* Experience */
   .job { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
   .job:last-child { border-bottom: 0; margin-bottom: 0; }
-  .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+  .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: center; }
+  .job-name { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .logo { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+    font: 700 13px/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; color: #eaf3ff;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; border: 1.5px solid transparent;
+    box-shadow: inset 0 0 0 100px rgba(59,130,246,.10); }
+  .logo.solid { background: var(--grad); color: #06101f; border: 0; box-shadow: 0 8px 22px -10px rgba(34,211,238,.7); }
+  .job.compact .logo { width: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; }
+  .job .title, .job .context, .job .highlight, .job ul.points, .job details.more, .job.compact > p:not(.title) { margin-left: 62px; }
+  .job.compact .title, .job.compact > p:not(.title) { margin-left: 54px; }
   h3 { font-family: "Fraunces", Georgia, serif; font-weight: 650; font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
   .dates { font: 500 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
   .title { color: var(--accent); font-weight: 600; margin: 4px 0 12px; }
   .context { color: var(--muted); margin: 0 0 16px; }
   .highlight {
-    background: var(--accent-soft); border-left: 3px solid var(--accent);
-    padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 0 0 18px; font-weight: 500;
+    background: linear-gradient(90deg, var(--accent-soft), transparent); border-left: 3px solid; border-image: var(--grad) 1;
+    padding: 14px 18px; border-radius: 0; margin: 0 0 18px; font-weight: 500;
   }
   ul.points { margin: 0; padding: 0; list-style: none; }
   ul.points li { position: relative; padding-left: 22px; margin-bottom: 10px; }
-  ul.points li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 8px; height: 2px; background: var(--accent); }
+  ul.points li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 8px; height: 2px; background: var(--grad); }
   .job.compact h3 { font-size: 21px; }
   .job.compact p { margin: 6px 0 0; color: var(--muted); }
   details.more { margin-top: 6px; }
@@ -144,8 +156,8 @@
   .tl { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px 18px; }
   .tl-legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
   .tl-legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .tl-legend span::before { content: ""; width: 14px; height: 6px; border-radius: 3px; background: var(--c); }
-  .work { --c: var(--accent); } .edu { --c: #7aa7ff; } .comm { --c: #4fc38a; }
+  .tl-legend span::before { content: ""; width: 14px; height: 6px; border-radius: 3px; background: var(--g); }
+  .work { --c: #3b82f6; --g: var(--grad); } .edu { --c: #a78bfa; --g: linear-gradient(90deg,#8b5cf6,#c4b5fd); } .comm { --c: #2dd4bf; --g: linear-gradient(90deg,#14b8a6,#5eead4); }
   .tl-rows { list-style: none; margin: 0; padding: 0; position: relative;
     background-image: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 22 * 5));
     background-position: 0 0; }
@@ -154,8 +166,8 @@
   .tl-label b { display: block; font-weight: 600; }
   .tl-label span { color: var(--muted); font-size: 12.5px; }
   .tl-track { position: relative; height: 10px; margin-top: 6px; }
-  .tl-bar { position: absolute; top: 0; height: 10px; border-radius: 5px; background: var(--c); min-width: 6px; }
-  .tl-bar.live { background: linear-gradient(to right, var(--c) 85%, color-mix(in srgb, var(--c) 35%, transparent)); }
+  .tl-bar { position: absolute; top: 0; height: 10px; border-radius: 5px; background: var(--g); min-width: 6px; }
+  .tl-bar.live { background: linear-gradient(90deg, #3b82f6, #22d3ee 80%, rgba(34,211,238,.25)); box-shadow: 0 0 16px -2px rgba(34,211,238,.5); }
   .tl-axis { position: relative; height: 22px; margin-top: 10px; border-top: 1px solid var(--line); font: 500 11.5px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
   .tl-axis span { position: absolute; top: 8px; transform: translateX(-50%); }
   .tl-axis span:first-child { transform: none; }
@@ -163,6 +175,8 @@
   footer.wrap { padding: 56px 24px 48px; color: var(--muted); font-size: 13.5px; }
 
   @media (max-width: 820px) {
+    .job .title, .job .context, .job .highlight, .job ul.points, .job details.more, .job.compact .title, .job.compact > p:not(.title) { margin-left: 0; }
+    .job .title { margin-top: 12px; }
     header.hero { padding-top: 48px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -190,6 +204,10 @@
     details.more > ul { display: block; }
     details.more summary { display: none; }
     .chip { border: 1px solid #ccc; padding: 1px 7px; }
+    .stat b, .role strong { background: none; color: #000; }
+    header.hero { background: none; }
+    .logo, .logo.solid { background: #fff; color: #000; border: 1px solid #999; box-shadow: none; }
+    .highlight { border-image: none; border-left-color: #000; background: none; }
     .job { break-inside: avoid-page; padding-bottom: 16px; margin-bottom: 16px; }
     .highlight { border-left-width: 2px; padding: 6px 10px; }
   }
@@ -232,7 +250,7 @@
     <h2>Experience</h2>
     <div>
       <article class="job">
-        <div class="job-top"><h3>Solution Design Group (SDG)</h3><span class="dates">Jul 2020 — Present</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo solid" aria-hidden="true">SDG</span><h3>Solution Design Group (SDG)</h3></div><span class="dates">Jul 2020 — Present</span></div>
         <p class="title">Senior Frontend Consultant / Platform Tech Lead · Client: Cargill</p>
         <p class="context">Member of SDG’s internal JavaScript practice; embedded with Cargill through a long-term engagement, contributing to enterprise product discovery, delivery, and production support.</p>
         <p class="highlight">Recognized as SDG’s Top Consultant six times; delivered frontend solutions across 10+ Cargill applications used by thousands of employees in the US and Canada.</p>
@@ -254,7 +272,7 @@
       </article>
 
       <article class="job">
-        <div class="job-top"><h3>TagPlus</h3><span class="dates">Jul 2009 — May 2020</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true">TP</span><h3>TagPlus</h3></div><span class="dates">Jul 2009 — May 2020</span></div>
         <p class="title">Co-founder &amp; CTO</p>
         <p class="highlight">Co-founded and grew a SaaS ERP platform serving 10,000+ micro and small businesses in Brazil; led product and technical strategy for 11 years and managed an engineering team of up to 17.</p>
         <ul class="points">
@@ -266,13 +284,13 @@
       </article>
 
       <article class="job compact">
-        <div class="job-top"><h3>Ci&amp;T</h3><span class="dates">Sep 2008 — Jul 2009</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true">CI&amp;T</span><h3>Ci&amp;T</h3></div><span class="dates">Sep 2008 — Jul 2009</span></div>
         <p class="title">Java Developer</p>
         <p>Contributed to a web-based railroad-monitoring application using Java and Spring Boot, alongside JavaScript, HTML, and CSS.</p>
       </article>
 
       <article class="job compact">
-        <div class="job-top"><h3>Local Intranet</h3><span class="dates">Sep 2005 — Nov 2007</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true">LI</span><h3>Local Intranet</h3></div><span class="dates">Sep 2005 — Nov 2007</span></div>
         <p class="title">Full-Stack Developer</p>
         <p>Developed billing and network-monitoring software using PHP, MySQL, JavaScript, and CSS for an internet service provider supporting 800+ residential customers.</p>
       </article>
