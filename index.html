@@ -111,6 +111,9 @@
   .logo { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
     font: 700 13px/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; color: var(--accent-text);
     background: var(--accent-soft); border: 1px solid #263466; }
+  .logo { position: relative; overflow: hidden; }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #ffffff; }
+  .logo.has-img { border-color: var(--line); }
   .logo.solid { background: var(--accent); color: #ffffff; border-color: var(--accent); }
   .job.compact .logo { width: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; }
   .job .title, .job .context, .job .highlight, .job ul.points, .job details.more, .job.compact > p:not(.title) { margin-left: 62px; }
@@ -247,7 +250,7 @@
     <h2>Experience</h2>
     <div>
       <article class="job">
-        <div class="job-top"><div class="job-name"><span class="logo solid" aria-hidden="true">SDG</span><h3>Solution Design Group (SDG)</h3></div><span class="dates">Jul 2020 — Present</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo solid" aria-hidden="true"><img src="logos/sdg.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">SDG</span><h3>Solution Design Group (SDG)</h3></div><span class="dates">Jul 2020 — Present</span></div>
         <p class="title">Senior Frontend Consultant / Platform Tech Lead · Client: Cargill</p>
         <p class="context">Member of SDG’s internal JavaScript practice; embedded with Cargill through a long-term engagement, contributing to enterprise product discovery, delivery, and production support.</p>
         <p class="highlight">Recognized as SDG’s Top Consultant six times; delivered frontend solutions across 10+ Cargill applications used by thousands of employees in the US and Canada.</p>
@@ -269,7 +272,7 @@
       </article>
 
       <article class="job">
-        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true">TP</span><h3>TagPlus</h3></div><span class="dates">Jul 2009 — May 2020</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/tagplus.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">TP</span><h3>TagPlus</h3></div><span class="dates">Jul 2009 — May 2020</span></div>
         <p class="title">Co-founder &amp; CTO</p>
         <p class="highlight">Co-founded and grew a SaaS ERP platform serving 10,000+ micro and small businesses in Brazil; led product and technical strategy for 11 years and managed an engineering team of up to 17.</p>
         <ul class="points">
@@ -281,13 +284,13 @@
       </article>
 
       <article class="job compact">
-        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true">CI&amp;T</span><h3>Ci&amp;T</h3></div><span class="dates">Sep 2008 — Jul 2009</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/ciandt.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">CI&amp;T</span><h3>Ci&amp;T</h3></div><span class="dates">Sep 2008 — Jul 2009</span></div>
         <p class="title">Java Developer</p>
         <p>Contributed to a web-based railroad-monitoring application using Java and Spring Boot, alongside JavaScript, HTML, and CSS.</p>
       </article>
 
       <article class="job compact">
-        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true">LI</span><h3>Local Intranet</h3></div><span class="dates">Sep 2005 — Nov 2007</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/local-intranet.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">LI</span><h3>Local Intranet</h3></div><span class="dates">Sep 2005 — Nov 2007</span></div>
         <p class="title">Full-Stack Developer</p>
         <p>Developed billing and network-monitoring software using PHP, MySQL, JavaScript, and CSS for an internet service provider supporting 800+ residential customers.</p>
       </article>
