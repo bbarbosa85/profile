@@ -140,14 +140,28 @@
   .info .v { font-weight: 600; margin: 6px 0 2px; }
   .info .s { color: var(--muted); font-size: 14.5px; margin: 0; }
 
-  /* CTA */
-  .cta { margin: 72px 0 0; padding: 48px; background: linear-gradient(135deg, #1d1a16, var(--surface) 60%); border: 1px solid var(--line); color: var(--ink); border-radius: 20px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
-  .cta h2 { all: unset; display: block; font-family: "Fraunces", Georgia, serif; font-weight: 650; font-size: clamp(26px, 3.5vw, 36px); line-height: 1.15; }
-  .cta p { margin: 8px 0 0; opacity: .75; }
-  .cta .btn { background: var(--accent); color: #14161b; border-color: var(--accent); }
-  .cta .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-  .cta .btn.ghost:hover { border-color: var(--ink); }
-  footer.wrap { padding: 40px 24px 48px; color: var(--muted); font-size: 13.5px; }
+  /* Timeline */
+  .tl { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px 18px; }
+  .tl-legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .tl-legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .tl-legend span::before { content: ""; width: 14px; height: 6px; border-radius: 3px; background: var(--c); }
+  .work { --c: var(--accent); } .edu { --c: #7aa7ff; } .comm { --c: #4fc38a; }
+  .tl-rows { list-style: none; margin: 0; padding: 0; position: relative;
+    background-image: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 22 * 5));
+    background-position: 0 0; }
+  .tl-row { padding: 8px 0; }
+  .tl-label { margin-left: min(var(--x), calc(100% - 260px)); font-size: 14px; line-height: 1.35; }
+  .tl-label b { display: block; font-weight: 600; }
+  .tl-label span { color: var(--muted); font-size: 12.5px; }
+  .tl-track { position: relative; height: 10px; margin-top: 6px; }
+  .tl-bar { position: absolute; top: 0; height: 10px; border-radius: 5px; background: var(--c); min-width: 6px; }
+  .tl-bar.live { background: linear-gradient(to right, var(--c) 85%, color-mix(in srgb, var(--c) 35%, transparent)); }
+  .tl-dot { position: absolute; top: -1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--surface); }
+  .tl-axis { position: relative; height: 22px; margin-top: 10px; border-top: 1px solid var(--line); font: 500 11.5px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
+  .tl-axis span { position: absolute; top: 8px; transform: translateX(-50%); }
+  .tl-axis span:first-child { transform: none; }
+  .tl-axis .now { color: var(--accent); transform: translateX(-100%); }
+  footer.wrap { padding: 56px 24px 48px; color: var(--muted); font-size: 13.5px; }
 
   @media (max-width: 820px) {
     header.hero { padding-top: 48px; }
@@ -157,7 +171,9 @@
     .sec-head { grid-template-columns: 1fr; gap: 20px; }
     h2 { position: static; }
     .skills, .info-grid { grid-template-columns: 1fr; }
-    .cta { padding: 32px 24px; }
+    .tl { padding: 18px 16px 14px; }
+    .tl-axis span:nth-child(5) { display: none; }
+    .tl-label { margin-left: min(var(--x), calc(100% - 200px)); }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 
@@ -165,7 +181,7 @@
   @media print {
     :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #444; --line: #ccc; --accent: #000; --accent-soft: #fff; --chip: #fff; }
     body { font-size: 11pt; }
-    .actions, .cta, .no-print, footer { display: none !important; }
+    #timeline, .actions, .no-print, footer { display: none !important; }
     header.hero { padding: 0 0 16px; }
     h1 { font-size: 30pt; margin-top: 0; }
     .stats .stat b { font-size: 20pt; }
@@ -286,16 +302,43 @@
     </div>
   </section>
 
-  <div class="cta">
-    <div>
-      <h2>Let’s talk about your team.</h2>
-      <p>Based in Rochester, MN · U.S. Citizen</p>
+  <section id="timeline" class="sec-head">
+    <h2>Career timeline</h2>
+    <div class="tl">
+      <div class="tl-legend"><span class="work">Work</span><span class="edu">Education</span><span class="comm">Community</span></div>
+      <ol class="tl-rows">
+      <li class="tl-row work">
+        <div class="tl-label" style="--x:3.03%"><b>Local Intranet</b><span>Full-Stack Developer · 2005 – 2007</span></div>
+        <div class="tl-track"><span class="tl-bar" style="left:3.03%;width:9.85%"></span></div>
+      </li>
+      <li class="tl-row edu">
+        <div class="tl-label" style="--x:7.2%"><b>UFMG</b><span>B.S., Information Systems · 2006 – 2009</span></div>
+        <div class="tl-track"><span class="tl-bar" style="left:7.2%;width:12.88%"></span></div>
+      </li>
+      <li class="tl-row work">
+        <div class="tl-label" style="--x:16.67%"><b>Ci&amp;T</b><span>Java Developer · 2008 – 2009</span></div>
+        <div class="tl-track"><span class="tl-bar" style="left:16.67%;width:3.78%"></span></div>
+      </li>
+      <li class="tl-row work">
+        <div class="tl-label" style="--x:20.45%"><b>TagPlus</b><span>Co-founder &amp; CTO · 2009 – 2020</span></div>
+        <div class="tl-track"><span class="tl-bar" style="left:20.45%;width:49.25%"></span></div>
+      </li>
+      <li class="tl-row edu">
+        <div class="tl-label" style="--x:61.36%"><b>Executive Leadership Program</b><span>18-month program · Completed 2018</span></div>
+        <div class="tl-track"><span class="tl-dot" style="left:61.36%"></span></div>
+      </li>
+      <li class="tl-row comm">
+        <div class="tl-label" style="--x:64.39%"><b>OWASP</b><span>Chapter Leader · 2019 – 2021</span></div>
+        <div class="tl-track"><span class="tl-bar" style="left:64.39%;width:9.85%"></span></div>
+      </li>
+      <li class="tl-row work">
+        <div class="tl-label" style="--x:70.45%"><b>Solution Design Group</b><span>Senior Frontend Consultant · Cargill · 2020 – Present</span></div>
+        <div class="tl-track"><span class="tl-bar live" style="left:70.45%;width:29.17%"></span></div>
+      </li>
+      </ol>
+      <div class="tl-axis" aria-hidden="true"><span style="left:0.0%">2005</span><span style="left:22.73%">2010</span><span style="left:45.45%">2015</span><span style="left:68.18%">2020</span><span style="left:90.91%">2025</span><span class="now" style="left:99.62%">Now</span></div>
     </div>
-    <div class="actions">
-      <a class="btn" href="mailto:bbarbosa85@gmail.com?subject=Opportunity%20for%20Bruno%20Barbosa">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/bbarbosa85" target="_blank" rel="noopener">Connect on LinkedIn</a>
-    </div>
-  </div>
+  </section>
 </main>
 
 <footer class="wrap">© <span id="y">2026</span> Bruno Barbosa</footer>
