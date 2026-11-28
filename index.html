@@ -119,6 +119,11 @@
   .job .title, .job .context, .job .highlight, .job ul.points, .job details.more, .job.compact > p:not(.title) { margin-left: 62px; }
   .job.compact .title, .job.compact > p:not(.title) { margin-left: 54px; }
   h3 { font-family: "Fraunces", Georgia, serif; font-weight: 650; font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  .co-link { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .co-link .ext { width: 16px; height: 16px; color: var(--muted); transition: color .15s, transform .15s; }
+  .co-link:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  .co-link:hover .ext { color: var(--accent-text); transform: translate(1px,-1px); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .dates { font: 500 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
   .title { color: var(--accent-text); font-weight: 600; margin: 4px 0 12px; }
   .context { color: var(--muted); margin: 0 0 16px; }
@@ -204,6 +209,7 @@
     details.more > ul { display: block; }
     details.more summary { display: none; }
     .chip { border: 1px solid #ccc; padding: 1px 7px; }
+    .co-link .ext { display: none; }
     .stat b, .role strong { background: none; color: #000; }
     header.hero { background: none; }
     .logo, .logo.solid { background: #fff; color: #000; border: 1px solid #999; box-shadow: none; }
@@ -250,7 +256,7 @@
     <h2>Experience</h2>
     <div>
       <article class="job">
-        <div class="job-top"><div class="job-name"><span class="logo solid" aria-hidden="true"><img src="logos/sdg.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">SDG</span><h3>Solution Design Group (SDG)</h3></div><span class="dates">Jul 2020 — Present</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo solid" aria-hidden="true"><img src="logos/sdg.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">SDG</span><h3><a class="co-link" href="https://www.solutiondesign.com" target="_blank" rel="noopener">Solution Design Group (SDG)<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3></div><span class="dates">Jul 2020 — Present</span></div>
         <p class="title">Senior Frontend Consultant / Platform Tech Lead · Client: Cargill</p>
         <p class="context">Member of SDG’s internal JavaScript practice; embedded with Cargill through a long-term engagement, contributing to enterprise product discovery, delivery, and production support.</p>
         <p class="highlight">Recognized as SDG’s Top Consultant six times; delivered frontend solutions across 10+ Cargill applications used by thousands of employees in the US and Canada.</p>
@@ -272,7 +278,7 @@
       </article>
 
       <article class="job">
-        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/tagplus.svg" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">TP</span><h3>TagPlus</h3></div><span class="dates">Jul 2009 — May 2020</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/tagplus.svg" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">TP</span><h3><a class="co-link" href="https://tagplus.com.br" target="_blank" rel="noopener">TagPlus<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3></div><span class="dates">Jul 2009 — May 2020</span></div>
         <p class="title">Co-founder &amp; CTO</p>
         <p class="highlight">Co-founded and grew a SaaS ERP platform serving 10,000+ micro and small businesses in Brazil; led product and technical strategy for 11 years and managed an engineering team of up to 17.</p>
         <ul class="points">
@@ -284,7 +290,7 @@
       </article>
 
       <article class="job compact">
-        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/ciandt.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">CI&amp;T</span><h3>Ci&amp;T</h3></div><span class="dates">Sep 2008 — Jul 2009</span></div>
+        <div class="job-top"><div class="job-name"><span class="logo" aria-hidden="true"><img src="logos/ciandt.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">CI&amp;T</span><h3><a class="co-link" href="https://ciandt.com" target="_blank" rel="noopener">Ci&amp;T<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3></div><span class="dates">Sep 2008 — Jul 2009</span></div>
         <p class="title">Java Developer</p>
         <p>Contributed to a web-based railroad-monitoring application using Java and Spring Boot, alongside JavaScript, HTML, and CSS.</p>
       </article>
