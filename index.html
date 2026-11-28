@@ -56,7 +56,7 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
   /* Header */
-  header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  header.hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
   .eyebrow {
     font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace;
     letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
@@ -66,7 +66,7 @@
   h1 {
     font-family: "Fraunces", Georgia, serif; font-weight: 650;
     font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.02em;
-    margin: 18px 0 10px;
+    margin: 0 0 10px;
   }
   .role { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin: 0 0 28px; }
   .role strong { color: var(--ink); font-weight: 600; }
@@ -91,7 +91,7 @@
   .stat { padding: 28px 24px 28px 0; }
   .stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
   .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 650; font-size: 38px; line-height: 1.1; color: var(--accent); }
-  .stat span { color: var(--muted); font-size: 14px; }
+  .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 
   /* Sections */
   section { padding: 64px 0 8px; }
@@ -185,7 +185,6 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to senior frontend roles</span>
     <h1>Bruno Barbosa</h1>
     <p class="role"><strong>Senior Frontend Engineer</strong> · React · TypeScript · Design Systems · Former SaaS Co-founder &amp; CTO</p>
     <p class="summary">Senior frontend engineer with 20+ years of experience building enterprise applications and SaaS products. At SDG, I deliver React and TypeScript solutions for Cargill, shaping frontend architecture, performance, and shared design systems across enterprise applications. I combine hands-on engineering with 11 years as a SaaS co-founder and CTO, building and evolving a product used by 10,000+ businesses.</p>
@@ -205,10 +204,10 @@
 
 <div class="wrap">
   <div class="stats" role="list">
-    <div class="stat" role="listitem"><b>20+</b><span>years building for the web</span></div>
-    <div class="stat" role="listitem"><b>6×</b><span>SDG Top Consultant</span></div>
-    <div class="stat" role="listitem"><b>30s → 1s</b><span>load time cut on Cargill apps</span></div>
-    <div class="stat" role="listitem"><b>10,000+</b><span>businesses on the SaaS I co-founded</span></div>
+    <div class="stat" role="listitem"><b>20+</b><span>years of experience</span></div>
+    <div class="stat" role="listitem"><b>11</b><span>years as SaaS co-founder &amp; CTO</span></div>
+    <div class="stat" role="listitem"><b>10+</b><span>enterprise apps delivered at Cargill</span></div>
+    <div class="stat" role="listitem"><b>10,000+</b><span>businesses served by TagPlus</span></div>
   </div>
 </div>
 

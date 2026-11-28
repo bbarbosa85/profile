@@ -1,5 +1,5 @@
-# Bruno Barbosa — Senior Frontend Engineer
+# profile
 
-Personal profile page, hosted with GitHub Pages at https://bbarbosa85.github.io/profile/
+Source for my professional profile page — **https://bbarbosa85.github.io/profile/**
 
-Edit `index.html` and push to `main` to update the site.
+A single static `index.html` (no build step) served by GitHub Pages from `main`.
